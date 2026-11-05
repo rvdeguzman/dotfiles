@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.rv.rex-autoname</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/rv/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex</string>
+    <string>--autostart=false</string>
+    <string>do</string>
+    <string>/Users/rv/.config/rex/autoname.lua</string>
+    <string>--all</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <!-- Restart when the Rex server quits or restarts; retry every 15s until it is up. -->
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>15</integer>
+  <key>StandardOutPath</key>
+  <string>/Users/rv/Library/Logs/rex-autoname.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/rv/Library/Logs/rex-autoname.log</string>
+</dict>
+</plist>

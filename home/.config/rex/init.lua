@@ -12,11 +12,18 @@ for key, dir in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
   rex.bind("ctrl+cmd+" .. key, "pane.resize", { direction = dir, amount = 5 })
 end
 
--- ctrl+h/j/k/l move between splits (ghostty: performable:ctrl+h=goto_split:left …).
--- Unlike Ghostty's `performable:`, Rex always takes these keys, even with no split
--- in that direction, so programs never see ctrl+h/j/k/l.
-for key, dir in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
-  rex.bind("ctrl+" .. key, "pane.focus", { direction = dir, wrap = false })
+-- ctrl+h/j/k/l: rex-navigator.nvim (github.com/rvdeguzman/rex-navigator.nvim).
+-- The key reaches the pane when it runs (n)vim or fzf; otherwise Rex moves focus.
+-- Neovim hands off to `rex focus DIR` at its own edge. Until lazy.nvim installs
+-- the plugin, fall back to plain pane focus.
+local ok, err = pcall(function()
+  dofile(os.getenv("HOME") .. "/.local/share/nvim/lazy/rex-navigator.nvim/rex/navigator.lua").setup()
+end)
+if not ok then
+  rex.log("rex-navigator not loaded: " .. tostring(err))
+  for key, dir in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+    rex.bind("ctrl+" .. key, "pane.focus", { direction = dir, wrap = false })
+  end
 end
 
 -- cmd+h/l also move left/right between splits (cmd+j/k switch sessions, see below;
