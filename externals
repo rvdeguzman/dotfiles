@@ -3,3 +3,6 @@
 .config/nvim  https://github.com/rvdeguzman/nvim.git
 .config/doom  https://github.com/rvdeguzman/doom.git
 .pi/agent     https://github.com/rvdeguzman/pi-config.git
+# Third-party Rex plugins loaded by ~/.config/rex/init.lua; pull to update.
+.config/rex/rex-sessionizer  https://github.com/haxybaxy/rex-sessionizer.git
+.config/rex/rex-floaters     https://github.com/enkelm/rex-floaters.git

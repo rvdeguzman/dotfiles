@@ -14,7 +14,7 @@ prerequisite inspection, backups, and functional checks.
 make doctor      # read-only local preflight (requires Python 3)
 make diff        # review what apply would change
 make apply       # copy differing files into $HOME (backs up overwritten files)
-make externals   # clone missing nvim, doom, and pi-config checkouts
+make externals   # clone missing nvim, doom, pi-config, and Rex plugin checkouts
 make status      # report remaining drift
 ```
 
@@ -72,6 +72,8 @@ cloned by `make externals` when missing. Existing checkouts are never touched:
 | `~/.config/nvim`    | rvdeguzman/nvim         |
 | `~/.config/doom`    | rvdeguzman/doom         |
 | `~/.pi/agent`       | rvdeguzman/pi-config    |
+| `~/.config/rex/rex-sessionizer` | haxybaxy/rex-sessionizer |
+| `~/.config/rex/rex-floaters` | enkelm/rex-floaters |
 
 Each is a normal git checkout: edit in place, then commit, pull, and push
 there. Everything pi-related lives in pi-config, checked out directly at

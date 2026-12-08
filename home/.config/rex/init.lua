@@ -50,3 +50,28 @@ rex.bind("cmd+shift+r", "session.refresh")
 
 -- cmd+shift+o shows the Activity sidebar (in addition to Rex's default cmd+.).
 rex.bind("cmd+shift+o", "client.sidebar.activity.toggle")
+
+-- cmd+n opens a new session; cmd+shift+n opens a new window.
+rex.bind("cmd+n", "session.new")
+rex.bind("cmd+shift+n", "client.window.new")
+
+-- ctrl+cmd+p / ctrl+cmd+n go back / forward through the panes you visited, across
+-- tabs and sessions. Rex's defaults alt+cmd+[ / alt+cmd+] still work.
+rex.bind("ctrl+cmd+p", "client.navigate.back")
+rex.bind("ctrl+cmd+n", "client.navigate.forward")
+
+-- Plugins below are Git checkouts beside this file, cloned by `make externals`.
+
+-- cmd+shift+f: fzf over ~/repos; switches to that project's session, creating it
+-- if needed. The float hands the pick back through `rex do`, which needs
+-- Remote Control (Settings → Rex Server).
+require("rex-sessionizer").setup{ work_dir = "~/repos" }
+rex.bind("cmd+shift+f", "sessionizer")
+
+-- Floating terminals that hide and come back with the program still running.
+-- Lazygit moves off its default cmd+shift+g, which Rex uses for Go to Directory.
+-- cmd+shift+y (Pluck) copies a URL or path from the visible panes by typing its hint.
+require("rex-floaters").setup()
+for _, b in ipairs(rex.bindings{ action = "floaters_lazygit_toggle" }) do rex.unbind(b) end
+rex.bind("ctrl+cmd+g", "floaters_lazygit_toggle")
+rex.bind("cmd+shift+b", "floaters_btop_toggle")
